@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Equipment Management</title>
+    <link rel="stylesheet" href="../styles/dashboard.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>EquipManage</h2>
+        <nav>
+            <a class="active" href="dashboard.html">Dashboard</a>
+            <a href="users.html" class="admin-only">Users</a>
+            <a href="equipment.html">Equipment</a>
+            <a href="profile.html">Profile</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h1>Dashboard</h1>
+            <span>Welcome, Administrator</span>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome to Equipment Management System</h2>
+            <p>Manage your equipment, users and records in one place.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Equipment</h3>
+                <p><?= $totalEquipment ?? '00' ?></p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p><?= $totalUsers ?? '00' ?></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="../scripts/dashboard.js"></script>
+    <script src="../scripts/role.js"></script>
+
+    <script>
+function showTotal(title, path) {
+    const heading = [...document.querySelectorAll("body *")].find(
+        el => el.children.length === 0 && el.textContent.trim() === title
+    );
+    if (!heading) return;
+
+    const number = document.createElement("p");
+    number.style.fontSize = "32px";
+    number.textContent = "...";
+    heading.parentElement.appendChild(number);
+
+    async function update() {
+        try {
+            const response = await fetch("http://127.0.0.1:8000" + path, {
+                headers: {
+                    "Authorization": "Bearer " + localStorage.getItem("access_token")
+                }
+            });
+            const data = await response.json();
+            number.textContent = response.ok ? data.length : "Error " + response.status;
+        } catch (error) {
+            number.textContent = "Server off";
+        }
+    }
+
+    update();
+    setInterval(update, 5000);
+}
+
+showTotal("Total Equipment", "/equipment/");
+showTotal("Total Users", "/users/");
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users | Equipment Management</title>
+    <link rel="stylesheet" href="../styles/users.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>EquipManage</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a class="active" href="users.html">Users</a>
+            <a href="equipment.html">Equipment</a>
+            <a href="profile.html">Profile</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h1>Users Management</h1>
+            <span>Administrator</span>
+        </header>
+
+        <section class="page-heading">
+            <div>
+                <h2>System Users</h2>
+                <p>Manage users registered in the system.</p>
+            </div>
+            <button id="addUserBtn">+ Add User</button>
+        </section>
+
+        <section class="form-card" id="userFormCard" hidden>
+            <h2>Add New User</h2>
+            <form id="userForm">
+                <label for="userName">Full Name</label>
+                <input type="text" id="userName" required>
+
+                <label for="userPassword">Password</label>
+                     <input
+                      type="password"
+                      id="userPassword"
+                      minlength="8"
+                      required>
+
+                <label for="userEmail">Email Address</label>
+                <input type="email" id="userEmail" required>
+
+                <label for="userRole">Role</label>
+                <select id="userRole" required>
+                    <option value="">Select role</option>
+                    <option value="Administrator">Administrator</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Technician">Technician</option>
+                </select>
+
+                <button type="submit">Save User</button>
+                <button type="button" class="cancel-btn" id="cancelUserBtn">
+                    Cancel
+                </button>
+            </form>
+        </section>
+
+        <section class="table-card">
+            <h2>Registered Users</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+
+                    
+                </thead>
+                <tbody id="usersTable">
+    <tr>
+        <td colspan="3">Loading recent activities...</td>
+    </tr>
+</tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="../scripts/users.js"></script>
+     <script src="../scripts/role.js"></script>
+    
+</body>
+</html>
+

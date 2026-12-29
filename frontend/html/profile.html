@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="../styles/profile.css">
+</head>
+<body>
+
+<main class="modal">
+
+    <header class="modal-header">
+        <h1>My profile</h1>
+        <button class="close-button" type="button">&times;</button>
+    </header>
+
+    <div class="modal-content">
+
+        <section class="form-panel">
+
+            <form id="profile-form">
+
+                <div class="details-grid">
+
+                    <label class="field">
+                        <span>First name</span>
+                        <input type="text" name="firstName"
+                            id="firstName">
+                    </label>
+
+                    <label class="field">
+                        <span>Email</span>
+                        <input type="email" name="email"
+                            id="email">
+                    </label>
+
+                    <label class="field">
+                        <span>Surname</span>
+                        <input type="text" name="surname"
+                            id="surname">
+                    </label>
+
+                    <label class="field">
+                        <span>Department</span>
+                        <select name="department" id="department">
+                            <option value="">Select Department</option>
+                            <option value="Administration">Administration</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Human Resources">Human Resources</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Operations">Operations</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <!-- CHANGE PASSWORD -->
+
+                <button type="button" class="password-toggle"
+                    id="password-toggle"
+                    aria-expanded="false">
+
+                    <span>Change Password</span>
+                    <span class="chevron"></span>
+
+                </button>
+
+                <!-- PASSWORD FIELDS -->
+
+                <div class="password-fields hidden"
+                    id="password-fields">
+
+                    <label class="field password-field">
+                        <span>Current Password</span>
+
+                        <input type="password"
+                            name="currentPassword"
+                            placeholder="Enter current password"
+                            autocomplete="current-password">
+                    </label>
+
+                    <label class="field password-field">
+                        <span>New Password</span>
+
+                        <input type="password"
+                            name="newPassword"
+                            placeholder="Enter new password"
+                            autocomplete="new-password">
+                    </label>
+
+                    <label class="field password-field">
+                        <span>Confirm Password</span>
+
+                        <input type="password"
+                            name="confirmPassword"
+                            placeholder="Confirm new password"
+                            autocomplete="new-password">
+                    </label>
+
+                </div>
+
+                <p id="form-message"></p>
+
+            </form>
+
+        </section>
+
+        <!-- PROFILE PICTURE -->
+
+        <aside class="preview-panel">
+
+            <div class="avatar-wrap">
+
+                <div class="avatar" id="avatar-preview">
+                    <span class="avatar-head"></span>
+                    <span class="avatar-body"></span>
+                </div>
+
+                <label for="avatar-upload" class="avatar-edit">
+                    ✎
+                </label>
+
+                <input type="file"
+                    id="avatar-upload"
+                    accept="image/*"
+                    hidden>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="modal-footer">
+
+        <button type="button"
+            class="button button-secondary"
+            id="cancel-button">
+            Cancel
+        </button>
+
+        <button type="submit"
+            form="profile-form"
+            class="button button-primary"
+            id="save-button">
+            Save changes
+        </button>
+
+    </footer>
+
+</main>
+
+<script src="../scripts/profile.js"></script>
+<script src="../scripts/role.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+           

@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment | Equipment Management</title>
+    <link rel="stylesheet" href="../styles/equipment.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>EquipManage</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="user.html" class="admin-only">Users</a>
+            <a class="active" href="equipment.html">Equipment</a>
+            <a href="profile.html">Profile</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h1>Equipment Management</h1>
+            <span>Administrator</span>
+        </header>
+
+        <section class="page-heading">
+            <div>
+                <h2>Equipment List</h2>
+                <p>View and manage all available equipment.</p>
+            </div>
+            <button id="addEquipmentBtn">+ Add Equipment</button>
+        </section>
+
+        <section class="form-card" id="equipmentFormCard" hidden>
+            <h2>Add New Equipment</h2>
+
+            <form id="equipmentForm">
+                <label for="equipmentName">Equipment Name</label>
+                <input type="text" id="equipmentName" required>
+
+                <label for="equipmentCategory">Category</label>
+                <select id="equipmentCategory" required>
+                    <option value="">Select category</option>
+                    <option>Laptop</option>
+                    <option>Printer</option>
+                    <option>Desktop Computer</option>
+                    <option>Projector</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="equipmentSerial">Serial Number</label>
+                <input type="text" id="equipmentSerial" required>
+
+                <label for="equipmentStatus">Status</label>
+                <select id="equipmentStatus" required>
+                    <option value="Available">Available</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="Under Maintenance">Under Maintenance</option>
+                </select>
+
+                <button type="submit">Save Equipment</button>
+                <button type="button" class="cancel-btn" id="cancelEquipmentBtn">
+                    Cancel
+                </button>
+            </form>
+        </section>
+
+        <section class="table-card">
+            <h2>Registered Equipment</h2>
+
+            <div class="search-box">
+                <input type="search" id="searchEquipment"
+                       placeholder="Search equipment...">
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Equipment Name</th>
+                        <th>Category</th>
+                        <th>Serial Number</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="equipmentTable">
+    <tr>
+        <td colspan="6">Loading equipment...</td>
+    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="../scripts/equipment.js"></script>
+    <script src="../scripts/role.js"></script>
+</body>
+</html>
